@@ -1,83 +1,95 @@
-import { useState, useCallback } from "react";
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Experience from "./components/Experience";
-import Projects from "./components/Projects";
-import Contact from "./components/Contact";
-import Expertise from "./components/Expertise";
-import PageTransition from "./components/PageTransition";
-import NavigationArrows from "./components/NavigationArrows";
+import { useEffect, useRef, useState } from 'react'
+import ListeningPanel from './components/ListeningPanel'
+import { MobileDock, PlayerBar } from './components/PlayerBar'
+import Sidebar from './components/Sidebar'
+import SiteFooter from './components/SiteFooter'
+import TopBar from './components/TopBar'
+import AlbumView from './components/views/AlbumView'
+import ContactView from './components/views/ContactView'
+import Home from './components/views/Home'
+import LibraryView from './components/views/LibraryView'
+import PlaylistView from './components/views/PlaylistView'
+import SearchView from './components/views/SearchView'
+import SingleView from './components/views/SingleView'
+import { useLang } from './lib/i18n'
+import { ListeningProvider } from './lib/listening'
+import { PlayerProvider } from './lib/player'
+import { routeKey, useRoute, type Route } from './lib/router'
+import { ViewProvider } from './lib/view'
 
-function App() {
-  const [currentPage, setCurrentPage] = useState("home");
-  const [isTransitioning, setIsTransitioning] = useState(false);
-
-  const handlePageChange = useCallback(
-    (page: string) => {
-      if (page === currentPage || isTransitioning) return;
-
-      setIsTransitioning(true);
-      setCurrentPage(page);
-
-      // Reset transition state after animation
-      const timer = setTimeout(() => {
-        setIsTransitioning(false);
-      }, 300);
-
-      return () => clearTimeout(timer);
-    },
-    [currentPage, isTransitioning]
-  );
-
-  const renderPage = () => {
-    switch (currentPage) {
-      case "home":
-        return <Hero onPageChange={handlePageChange} />;
-      case "about":
-        return <About />;
-      case "expertise":
-        return <Expertise />;
-      case "experience":
-        return <Experience />;
-      case "projects":
-        return <Projects />;
-      case "contact":
-        return <Contact />;
-      default:
-        return <Hero onPageChange={handlePageChange} />;
-    }
-  };
-
+export default function App() {
   return (
-    <div
-      className="h-screen bg-gradient-to-b from-primary via-primary to-primary overflow-hidden pb-safe md:pb-3"
-      style={{ paddingBottom: "env(safe-area-inset-bottom)" }}
-    >
-      {/* Background Pattern */}
-      <div className="fixed inset-0 w-full h-full">
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:14px_24px]" />
-        <div className="absolute inset-0 opacity-50">
-          <div className="absolute left-[10%] top-[20%] w-72 h-72 bg-accent opacity-20 rounded-full filter blur-[120px]" />
-          <div className="absolute right-[10%] bottom-[20%] w-72 h-72 bg-accent opacity-20 rounded-full filter blur-[120px]" />
-        </div>
-      </div>
-
-      <Navbar currentPage={currentPage} onPageChange={handlePageChange} />
-      <main
-        className="relative"
-        style={{ height: "calc(100vh - 4rem - env(safe-area-inset-bottom))" }}
-      >
-        <PageTransition currentPage={currentPage}>
-          {renderPage()}
-        </PageTransition>
-      </main>
-      <NavigationArrows
-        currentPage={currentPage}
-        onPageChange={handlePageChange}
-      />
-    </div>
-  );
+    <ViewProvider>
+      <PlayerProvider>
+        <ListeningProvider>
+          <Shell />
+        </ListeningProvider>
+      </PlayerProvider>
+    </ViewProvider>
+  )
 }
 
-export default App;
+function Shell() {
+  const { t } = useLang()
+  const route = useRoute()
+  const key = routeKey(route)
+  const main = useRef<HTMLElement>(null)
+  const [scrolled, setScrolled] = useState(false)
+
+  // Each page opens at the top, like switching views in a desktop app.
+  useEffect(() => {
+    main.current?.scrollTo(0, 0)
+    setScrolled(false)
+  }, [key])
+
+  return (
+    <div className="flex h-dvh flex-col bg-void lg:gap-2 lg:p-2">
+      <a
+        href="#main"
+        onClick={(e) => {
+          e.preventDefault()
+          main.current?.focus()
+        }}
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[60] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-black"
+      >
+        {t.ui.skip}
+      </a>
+      <div className="flex min-h-0 flex-1 lg:gap-2">
+        <Sidebar route={route} />
+        <main
+          id="main"
+          ref={main}
+          tabIndex={-1}
+          onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 220)}
+          className="relative min-w-0 flex-1 overflow-y-auto bg-pane outline-none lg:rounded-lg"
+        >
+          <TopBar scrolled={scrolled} route={route} />
+          <View key={key} route={route} />
+          <SiteFooter />
+        </main>
+        <ListeningPanel />
+      </div>
+      <PlayerBar />
+      <MobileDock route={route} />
+    </div>
+  )
+}
+
+function View({ route }: { route: Route }) {
+  switch (route.name) {
+    case 'album':
+      return <AlbumView id={route.id} />
+    case 'single':
+      return <SingleView id={route.id} />
+    case 'playlist':
+      return <PlaylistView id={route.id} />
+    case 'search':
+      return <SearchView initial={route.q} />
+    case 'library':
+      return <LibraryView route={route} />
+    case 'contact':
+      return <ContactView />
+    default:
+      return <Home />
+  }
+}

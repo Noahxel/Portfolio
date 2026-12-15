@@ -1,48 +1,31 @@
 {
-    "name": "portfolio",
-    "homepage": "https://noahxel.github.io/Portfolio",
-    "version": "0.1.0",
-    "private": true,
-    "dependencies": {
-        "@emailjs/browser": "^4.4.1",
-        "@heroicons/react": "^2.0.18",
-        "ajv": "^6.12.6",
-        "ajv-keywords": "^3.5.2",
-        "framer-motion": "^12.11.0",
-        "i18next": "^23.16.8",
-        "i18next-http-backend": "^2.7.3",
-        "react": "^18.2.0",
-        "react-dom": "^18.2.0",
-        "react-i18next": "^15.5.1",
-        "react-scripts": "5.0.1",
-        "typescript": "^4.9.5"
-    },
-    "devDependencies": {
-        "@types/react": "^19.1.4",
-        "@types/react-dom": "^19.1.5",
-        "autoprefixer": "^10.4.14",
-        "gh-pages": "^6.3.0",
-        "postcss": "^8.4.24",
-        "tailwindcss": "^3.3.3"
-    },
-    "scripts": {
-        "start": "react-scripts start",
-        "build": "react-scripts build",
-        "test": "react-scripts test",
-        "eject": "react-scripts eject",
-        "predeploy": "npm run build",
-        "deploy": "gh-pages -d build"
-    },
-    "browserslist": {
-        "production": [
-            ">0.2%",
-            "not dead",
-            "not op_mini all"
-        ],
-        "development": [
-            "last 1 chrome version",
-            "last 1 firefox version",
-            "last 1 safari version"
-        ]
-    }
+  "name": "portfolio",
+  "private": true,
+  "version": "2.0.0",
+  "type": "module",
+  "homepage": "https://noahxel.github.io/Portfolio",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
+  },
+  "dependencies": {
+    "@emailjs/browser": "^5.0.3",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "react": "^19.3.0",
+    "react-dom": "^19.3.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.3",
+    "@types/node": "^22.20.5",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.1.2",
+    "gh-pages": "^6.3.0",
+    "tailwindcss": "^4.3.3",
+    "typescript": "~5.9.3",
+    "vite": "^8.3.4"
+  }
 }

@@ -1,0 +1,14 @@
+{
+  "name": "noah-now-playing",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "authorize": "node --env-file=.env get-refresh-token.mjs",
+    "secrets": "node --env-file=.env push-secrets.mjs",
+    "deploy": "wrangler deploy",
+    "logs": "wrangler tail"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
+  }
+}

@@ -1,70 +1,52 @@
-# Modern Portfolio Website
+# Portfolio — Noah Le Veve
 
-A modern, responsive portfolio website built with React, TypeScript, and Tailwind CSS, containerized with Docker.
+Mon portfolio de développeur full stack web & mobile, en français et en anglais.
 
-## Features
+**En ligne :** https://noahxel.github.io/Portfolio/
 
-- 🎨 Modern and clean design
-- 📱 Fully responsive
-- ⚡ Fast and optimized
-- 🎭 Smooth animations with Framer Motion
-- 🐳 Dockerized for easy deployment
+## Stack
 
-## Prerequisites
+- React 19 + TypeScript, bundlé avec Vite
+- Tailwind CSS 4
+- Formulaire de contact via EmailJS (facultatif)
+- Déploiement sur GitHub Pages (`gh-pages`), image Docker + Nginx en option
 
-- Node.js (v14 or higher)
-- npm or yarn
-- Docker (optional, for containerized deployment)
+## Lancer en local
 
-## Getting Started
-
-### Development
-
-1. Clone the repository
-2. Install dependencies:
-   ```bash
-   npm install
-   ```
-3. Start the development server:
-   ```bash
-   npm start
-   ```
-
-### Docker Deployment
-
-1. Build the Docker image:
-   ```bash
-   docker build -t portfolio .
-   ```
-2. Run the container:
-   ```bash
-   docker run -p 80:80 portfolio
-   ```
-
-The application will be available at `http://localhost`.
-
-## Project Structure
-
-```
-portfolio/
-├── src/
-│   ├── components/     # React components
-│   ├── App.tsx        # Main application component
-│   └── index.tsx      # Application entry point
-├── public/            # Static files
-├── Dockerfile        # Docker configuration
-└── nginx.conf        # Nginx configuration
+```bash
+npm install
+npm run dev
 ```
 
-## Technologies Used
+Le formulaire de contact n'apparaît que si les variables EmailJS sont définies. Copier `.env.example` en `.env` et le remplir ; sans elles, le site affiche seulement les liens directs (e-mail, Malt, LinkedIn).
 
-- React
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- Docker
-- Nginx
+## Déployer
 
-## License
+```bash
+npm run deploy   # build puis publication de dist/ sur la branche gh-pages
+```
+
+Avec Docker (site servi à la racine) :
+
+```bash
+docker build -t portfolio .
+docker run -p 8080:80 portfolio
+```
+
+## Structure
+
+```
+src/
+├── content.ts        # tous les textes FR / EN, projets, expériences, compétences
+├── lib/i18n.tsx      # langue courante (navigateur, puis choix mémorisé)
+└── components/       # une section par fichier : Hero, Projects, Experience…
+public/
+├── images/           # photo et visuels des projets
+└── cv/               # CV en PDF (FR / EN)
+```
+
+Pour modifier un texte ou ajouter un projet, tout se passe dans `src/content.ts`.
+
+## Licence
 
 MIT

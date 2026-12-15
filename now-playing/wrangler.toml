@@ -1,0 +1,16 @@
+name = "noah-now-playing"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Sites allowed to read the endpoint from a browser.
+ALLOWED_ORIGINS = "https://noahxel.github.io,http://localhost:4173,http://localhost:5173"
+
+# Keeps the latest Spotify refresh token: Spotify can replace it on refresh, and the old one then stops working.
+# Create it once with `npx wrangler kv namespace create TOKENS` and paste the id it prints below.
+[[kv_namespaces]]
+binding = "TOKENS"
+id = "80ae5551dec44205a7399aa22b80f0a6"
+
+# Secrets, sent with `npm run secrets` (read from .env, never written here):
+#   SPOTIFY_CLIENT_ID, SPOTIFY_CLIENT_SECRET, SPOTIFY_REFRESH_TOKEN
