@@ -205,7 +205,7 @@ function MoreMenu() {
           role="menu"
           className="absolute left-0 top-12 z-40 w-64 rounded-md bg-[#282828] p-1 shadow-[0_16px_40px_rgba(0,0,0,0.6)]"
         >
-          <a role="menuitem" href={cvUrl(lang)} target="_blank" rel="noopener" className={item}>
+          <a role="menuitem" href={cvUrl(lang)} download className={item}>
             <DownloadIcon className="size-4" />
             {t.ui.cv}
           </a>

@@ -13,6 +13,7 @@ const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY ?? ''
 const FORM_ENABLED = Boolean(SERVICE_ID && TEMPLATE_ID && PUBLIC_KEY)
 const COOLDOWN_MS = 5 * 60 * 1000
 const LAST_SENT_KEY = 'lastEmailSendTime'
+const HONEYPOT = 'hp_leave_empty'
 
 type Status = 'idle' | 'sending' | 'success' | 'error' | 'cooldown'
 
@@ -45,7 +46,9 @@ export default function ContactView() {
     event.preventDefault()
     const formEl = event.currentTarget
     const data = new FormData(formEl)
-    if (data.get('company')) return // honeypot field, only bots fill it
+    // Honeypot: only bots fill it. Its name must not look like a real field ("company" did, and browsers
+    // autofilled it for real visitors, whose message then silently went nowhere).
+    if (data.get(HONEYPOT)) return
 
     if (Date.now() - readLastSent() < COOLDOWN_MS) {
       setStatus('cooldown')
@@ -143,10 +146,9 @@ export default function ContactView() {
                   className={`${inputClass} resize-y`}
                 />
               </label>
-              <label aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
-                Company
-                <input name="company" type="text" tabIndex={-1} autoComplete="off" />
-              </label>
+              <div aria-hidden="true" className="absolute -left-[9999px] size-px overflow-hidden">
+                <input name={HONEYPOT} type="text" tabIndex={-1} autoComplete="off" />
+              </div>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <button
                   type="submit"

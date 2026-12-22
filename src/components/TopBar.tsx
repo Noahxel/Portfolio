@@ -44,7 +44,7 @@ export default function TopBar({ scrolled, route }: { scrolled: boolean; route: 
           <ListeningButton compact />
         </span>
         <LangSwitch />
-        <a href={cvUrl(lang)} target="_blank" rel="noopener" className="pill bg-fg text-black">
+        <a href={cvUrl(lang)} download className="pill bg-fg text-black">
           <DownloadIcon className="size-4" />
           <span className="hidden @xl:inline">{t.ui.cv}</span>
           <span className="@xl:hidden">CV</span>
