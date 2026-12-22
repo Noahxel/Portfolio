@@ -163,7 +163,8 @@ export function MiniAvatar() {
 }
 
 // The photo in a circle, centred on the face. Only cropped and scaled: the photo itself is untouched.
-// Face centre measured on the 552x713 original: (289, 338); the circle shows a 520px square around it.
+// Face centre measured on the 552x713 photo (2026-12-22): (282, 331); the circle shows a 540px square around it,
+// the same framing as the previous photo (eyes on the middle line, same room above the head).
 export function RoundPortrait({ className = '' }: { className?: string }) {
   const { t } = useLang()
   return (
@@ -174,7 +175,7 @@ export function RoundPortrait({ className = '' }: { className?: string }) {
         width={552}
         height={713}
         className="absolute max-w-none"
-        style={{ width: '106.154%', left: '-5.577%', top: '-15%' }}
+        style={{ width: '102.222%', left: '-2.222%', top: '-11.296%' }}
       />
     </span>
   )
