@@ -61,7 +61,7 @@ function Shell() {
           ref={main}
           tabIndex={-1}
           onScroll={(e) => setScrolled(e.currentTarget.scrollTop > 220)}
-          className="relative min-w-0 flex-1 overflow-y-auto bg-pane outline-none lg:rounded-lg"
+          className="@container relative min-w-0 flex-1 overflow-y-auto bg-pane outline-none lg:rounded-lg"
         >
           <TopBar scrolled={scrolled} route={route} />
           <View key={key} route={route} />

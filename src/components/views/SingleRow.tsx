@@ -15,7 +15,7 @@ export default function SingleRow({ project: p, index }: { project: Project; ind
   const playing = current && player.playing
 
   return (
-    <li className="group relative grid min-h-14 grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-4 rounded-md px-3 py-2 hover:bg-row sm:grid-cols-[1.75rem_minmax(11rem,1fr)_minmax(0,1.6fr)_3rem] sm:px-4">
+    <li className="group relative grid min-h-14 grid-cols-[1.75rem_minmax(0,1fr)_auto] items-center gap-4 rounded-md px-3 py-2 hover:bg-row @2xl:grid-cols-[1.75rem_minmax(11rem,1fr)_minmax(0,1.6fr)_3rem] @xl:px-4 @7xl:grid-cols-[1.75rem_minmax(11rem,26rem)_minmax(0,1fr)_3rem]">
       <span className="relative z-10 flex justify-center text-muted">
         <span className={`tabular-nums group-hover:hidden ${current ? 'text-accent' : ''}`}>
           {playing ? <Equalizer /> : index}
@@ -46,7 +46,7 @@ export default function SingleRow({ project: p, index }: { project: Project; ind
           )}
         </span>
       </span>
-      <span className="hidden text-sm leading-5 text-muted sm:line-clamp-2">{p.context}</span>
+      <span className="hidden text-sm leading-5 text-muted @2xl:line-clamp-2">{p.context}</span>
       <span className="text-right text-sm tabular-nums text-muted">{clock(durationOf(item, t))}</span>
     </li>
   )

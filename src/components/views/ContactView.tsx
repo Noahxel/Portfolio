@@ -80,7 +80,7 @@ export default function ContactView() {
   return (
     <>
       <header
-        className="px-6 pb-8 pt-24 sm:pt-28"
+        className="px-6 pb-8 pt-24 @xl:pt-28"
         style={{ background: `linear-gradient(to bottom, ${ACCENT}, color-mix(in oklab, ${ACCENT} 40%, #121212))` }}
       >
         <p className="text-sm font-semibold">{t.contact.label}</p>
@@ -89,7 +89,7 @@ export default function ContactView() {
         </h1>
       </header>
       <Wash colour={ACCENT}>
-        <div className={`grid gap-10 px-6 pt-8 ${FORM_ENABLED ? 'xl:grid-cols-[1fr_1.1fr] xl:gap-14' : ''}`}>
+        <div className={`grid gap-10 px-6 pt-8 ${FORM_ENABLED ? '@4xl:grid-cols-[1fr_1.1fr] @4xl:gap-14' : ''}`}>
           <div>
             <p className="max-w-xl text-lg leading-8 text-fg/85">{t.contact.text}</p>
             <div className="mt-7 flex flex-wrap gap-3">
@@ -115,7 +115,7 @@ export default function ContactView() {
 
           {FORM_ENABLED && (
             <form onSubmit={onSubmit} className="relative max-w-2xl space-y-4">
-              <div className="grid gap-4 sm:grid-cols-2">
+              <div className="grid gap-4 @xl:grid-cols-2">
                 <label className="block">
                   <span className="mb-1.5 block text-sm font-semibold">{form.name}</span>
                   <input name="name" type="text" required autoComplete="name" maxLength={120} className={inputClass} />

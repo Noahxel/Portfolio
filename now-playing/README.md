@@ -65,4 +65,4 @@ Spotify fait expirer l'autorisation au bout de 6 mois. Le panneau affiche alors 
 - Tes écoutes deviennent publiques : n'importe quel visiteur voit ton titre en cours et tes 10 derniers morceaux. Pour couper, retire la ligne `VITE_NOW_PLAYING_URL` du `.env` et redéploie le site.
 - Le Worker interroge Spotify au plus une fois toutes les 30 secondes, et ne stocke que ton jeton, jamais tes écoutes.
 - Une app « Personal » est réservée à un usage personnel et non commercial, ce qui correspond à afficher tes propres écoutes sur ton site.
-- La lecture sur le site passe par le lecteur officiel de Spotify : un extrait de 30 secondes, ou le titre complet si le visiteur est connecté à Spotify dans son navigateur.
+- Le site ne lit pas la musique : chaque titre renvoie vers Spotify.

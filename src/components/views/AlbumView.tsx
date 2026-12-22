@@ -60,8 +60,8 @@ export default function AlbumView({ id }: { id: string }) {
           <PlayButton item={item} label={album.title} />
         </div>
 
-        <div className="px-3 sm:px-6">
-          <div className="grid grid-cols-[1.75rem_1fr_3rem] gap-4 border-b border-line px-3 pb-2 text-sm text-muted sm:px-4">
+        <div className="px-3 @xl:px-6">
+          <div className="grid grid-cols-[1.75rem_1fr_3rem] gap-4 border-b border-line px-3 pb-2 text-sm text-muted @xl:px-4">
             <span className="text-center">#</span>
             <span>{t.ui.colTitle}</span>
             <span className="flex justify-end" title={t.ui.readingTime}>
@@ -76,7 +76,7 @@ export default function AlbumView({ id }: { id: string }) {
                 <li
                   key={track.title}
                   aria-current={now ? 'true' : undefined}
-                  className="grid grid-cols-[1.75rem_1fr_3rem] gap-4 rounded-md px-3 py-3 hover:bg-row sm:px-4"
+                  className="grid grid-cols-[1.75rem_1fr_3rem] gap-4 rounded-md px-3 py-3 hover:bg-row @xl:px-4"
                 >
                   <span className={`flex justify-center pt-1 tabular-nums ${now ? 'text-accent' : 'text-muted'}`}>
                     {now && player.playing ? <Equalizer /> : i + 1}
@@ -91,7 +91,7 @@ export default function AlbumView({ id }: { id: string }) {
             })}
           </ol>
 
-          <div className="mt-8 px-3 text-sm text-muted sm:px-4">
+          <div className="mt-8 px-3 text-sm text-muted @xl:px-4">
             <p className="font-semibold text-fg/90">{album.period}</p>
             {album.tags.length > 0 && (
               <p className="mt-1">

@@ -36,8 +36,8 @@ export default function SearchView({ initial }: { initial: string }) {
   }
 
   return (
-    <div className="px-3 pb-10 pt-20 sm:px-6">
-      <label className="relative mx-3 block max-w-md sm:mx-0">
+    <div className="px-3 pb-10 pt-20 @xl:px-6">
+      <label className="relative mx-3 block max-w-md @xl:mx-0">
         <span className="sr-only">{t.ui.search}</span>
         <SearchIcon className="pointer-events-none absolute left-4 top-1/2 size-5 -translate-y-1/2 text-muted" />
         <input
@@ -52,8 +52,8 @@ export default function SearchView({ initial }: { initial: string }) {
 
       {!q && (
         <section className="mt-8">
-          <h2 className="px-3 text-2xl font-extrabold sm:px-0">{t.ui.browseAll}</h2>
-          <div className="mt-4 grid grid-cols-2 gap-4 px-3 sm:px-0 md:grid-cols-3 xl:grid-cols-4">
+          <h2 className="px-3 text-2xl font-extrabold @xl:px-0">{t.ui.browseAll}</h2>
+          <div className="mt-4 grid grid-cols-2 gap-4 px-3 @xl:px-0 @3xl:grid-cols-3 @5xl:grid-cols-4">
             {[
               ...t.playlists.map((p) => ({
                 id: p.id,
@@ -68,7 +68,7 @@ export default function SearchView({ initial }: { initial: string }) {
               <a
                 key={tile.id}
                 href={tile.href}
-                className="relative block aspect-[16/9] overflow-hidden rounded-lg p-4 text-xl font-extrabold transition-transform hover:scale-[1.02] sm:text-2xl"
+                className="relative block aspect-[16/9] overflow-hidden rounded-lg p-4 text-xl font-extrabold transition-transform hover:scale-[1.02] @xl:text-2xl"
                 style={{ background: colourOf(tile.id) }}
               >
                 {tile.title}
@@ -81,11 +81,11 @@ export default function SearchView({ initial }: { initial: string }) {
         </section>
       )}
 
-      {none && <p className="mt-10 px-3 text-lg font-bold sm:px-0">{t.ui.noResults(query.trim())}</p>}
+      {none && <p className="mt-10 px-3 text-lg font-bold @xl:px-0">{t.ui.noResults(query.trim())}</p>}
 
       {singles.length > 0 && (
         <section className="mt-8">
-          <SectionTitle title={t.ui.filters.projects} className="px-3 sm:px-0" />
+          <SectionTitle title={t.ui.filters.projects} className="px-3 @xl:px-0" />
           <ol className="mt-3">
             {singles.map((p, i) => (
               <SingleRow key={p.id} project={p} index={i + 1} />
@@ -96,12 +96,12 @@ export default function SearchView({ initial }: { initial: string }) {
 
       {tools.length > 0 && (
         <section className="mt-8">
-          <SectionTitle title={t.ui.skills} className="px-3 sm:px-0" />
+          <SectionTitle title={t.ui.skills} className="px-3 @xl:px-0" />
           <ul className="mt-3">
             {tools.map((tool) => {
               const refs = tool.at.map((ref) => refInfo(t, ref)).filter((r) => r !== null)
               return (
-                <li key={tool.name} className="rounded-md px-3 py-2.5 hover:bg-row sm:px-4">
+                <li key={tool.name} className="rounded-md px-3 py-2.5 hover:bg-row @xl:px-4">
                   <span className="block font-semibold">{tool.name}</span>
                   {refs.length > 0 && (
                     <span className="mt-1.5 block">

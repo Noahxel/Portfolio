@@ -110,8 +110,6 @@ export type Content = {
       now: string
       paused: string
       recent: string
-      playHere: string
-      listenAlong: string
       openApp: string
       upsell: string
       getSpotify: string
@@ -243,14 +241,12 @@ const fr: Content = {
       now: 'En ce moment sur Spotify',
       paused: 'En pause sur Spotify',
       recent: 'Mes dernières écoutes',
-      playHere: 'Écouter ici',
-      listenAlong: 'Écouter avec moi',
       openApp: 'Ouvrir Spotify',
-      upsell: 'Écoutez les titres en entier, et des millions d’autres, sur Spotify.',
+      upsell: 'Écoutez ces titres, et des millions d’autres, sur Spotify.',
       getSpotify: 'Obtenir Spotify gratuitement',
       error: 'Mes écoutes sont momentanément indisponibles.',
       loading: 'Chargement…',
-      note: 'En direct de mon compte Spotify. « Écouter avec moi » démarre au même endroit que moi et suit mes changements de morceau. La lecture passe par le lecteur officiel de Spotify : le titre entier si vous êtes connecté à Spotify dans ce navigateur, sinon un court extrait.',
+      note: 'En direct de mon compte Spotify. Cliquez sur un titre pour l’écouter sur Spotify.',
       close: 'Fermer',
     },
   },
@@ -724,14 +720,12 @@ const en: Content = {
       now: 'Now playing on Spotify',
       paused: 'Paused on Spotify',
       recent: 'Recently played',
-      playHere: 'Play here',
-      listenAlong: 'Listen along',
       openApp: 'Open Spotify',
-      upsell: 'Listen to full tracks, and millions more, on Spotify.',
+      upsell: 'Listen to these tracks, and millions more, on Spotify.',
       getSpotify: 'Get Spotify Free',
       error: 'My listening activity is temporarily unavailable.',
       loading: 'Loading…',
-      note: 'Live from my Spotify account. “Listen along” starts where I am in the track and follows when I change songs. Playback uses Spotify’s official player: the full track if you are signed in to Spotify in this browser, otherwise a short preview.',
+      note: 'Live from my Spotify account. Click a title to listen to it on Spotify.',
       close: 'Close',
     },
   },

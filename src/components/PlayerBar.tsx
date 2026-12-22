@@ -83,7 +83,7 @@ export function PlayerBar() {
 
       <div className="flex items-center justify-end gap-2 pr-2">
         <ListeningButton />
-        <a href={to.contact} className="pill border border-subtle py-2 text-fg hover:border-fg">
+        <a href={to.contact} className="pill h-9 whitespace-nowrap border border-subtle text-fg hover:border-fg">
           <MailIcon className="size-4" />
           {t.ui.contactCta}
         </a>
@@ -240,24 +240,28 @@ export function MobileDock({ route }: { route: Route }) {
 }
 
 // Opens the "What I'm listening to" panel. A bouncing equaliser shows when Noah is playing music right now.
+// Compact: a round button over the page header (phones and tablets). In the player bar, the label shows
+// only where there is room for it (xl), so the bar never wraps.
 export function ListeningButton({ compact = false }: { compact?: boolean }) {
   const { t } = useLang()
   const listening = useListening()
   if (!listening.enabled) return null
   const label = t.ui.listening.button
+  const idle = compact ? 'bg-black/60 text-fg hover:bg-black/90' : 'bg-white/[0.08] text-fg hover:bg-white/[0.16]'
   return (
     <button
       type="button"
       onClick={() => listening.setOpen(!listening.open)}
-      aria-pressed={listening.open}
+      aria-expanded={listening.open}
+      aria-controls="listening-panel"
       aria-label={label}
       title={label}
-      className={`pill py-2 transition-colors ${
-        listening.open ? 'bg-fg text-black' : 'bg-white/[0.08] text-fg hover:bg-white/[0.16]'
-      } ${compact ? '!px-2.5' : ''}`}
+      className={`inline-flex items-center justify-center gap-2 rounded-full text-sm font-bold transition-[transform,background-color] hover:scale-[1.04] ${
+        compact ? 'size-9' : 'h-9 px-3 xl:px-4'
+      } ${listening.open ? 'bg-fg text-black' : idle}`}
     >
       {listening.live ? <Equalizer /> : <HeadphonesIcon className="size-4" />}
-      {!compact && label}
+      {!compact && <span className="hidden whitespace-nowrap xl:inline">{label}</span>}
     </button>
   )
 }

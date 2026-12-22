@@ -35,11 +35,11 @@ export default function PlaylistView({ id }: { id: string }) {
         }
       />
       <Wash colour={colour}>
-        <div className="px-3 pt-6 sm:px-6">
-          <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-4 border-b border-line px-3 pb-2 text-sm text-muted sm:grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,1.4fr)] sm:px-4">
+        <div className="px-3 pt-6 @xl:px-6">
+          <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] gap-4 border-b border-line px-3 pb-2 text-sm text-muted @2xl:grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,1.4fr)] @xl:px-4">
             <span className="text-center">#</span>
             <span>{t.ui.colTitle}</span>
-            <span className="hidden sm:block">{t.ui.colUsedIn}</span>
+            <span className="hidden @2xl:block">{t.ui.colUsedIn}</span>
           </div>
           <ol className="mt-3">
             {playlist.items.map((entry, i) => {
@@ -47,11 +47,11 @@ export default function PlaylistView({ id }: { id: string }) {
               return (
                 <li
                   key={entry.name}
-                  className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded-md px-3 py-3 hover:bg-row sm:grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,1.4fr)] sm:px-4"
+                  className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-center gap-x-4 gap-y-1 rounded-md px-3 py-3 hover:bg-row @2xl:grid-cols-[1.75rem_minmax(0,1fr)_minmax(0,1.4fr)] @xl:px-4"
                 >
                   <span className="text-center tabular-nums text-muted">{i + 1}</span>
                   <span className="font-semibold">{entry.name}</span>
-                  <span className="col-start-2 sm:col-start-auto">
+                  <span className="col-start-2 @2xl:col-start-auto">
                     <RefList refs={refs} />
                   </span>
                 </li>

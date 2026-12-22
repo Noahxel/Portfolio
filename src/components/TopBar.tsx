@@ -13,7 +13,7 @@ export default function TopBar({ scrolled, route }: { scrolled: boolean; route: 
 
   return (
     <div
-      className="sticky top-0 z-30 -mb-16 flex h-16 items-center justify-between gap-4 px-4 transition-colors duration-300 sm:px-6"
+      className="sticky top-0 z-30 -mb-16 flex h-16 items-center justify-between gap-4 px-4 transition-colors duration-300 @xl:px-6"
       style={{ background: scrolled ? `color-mix(in oklab, ${view.colour} 50%, #121212)` : 'transparent' }}
     >
       <div className="flex min-w-0 items-center gap-3">
@@ -46,8 +46,8 @@ export default function TopBar({ scrolled, route }: { scrolled: boolean; route: 
         <LangSwitch />
         <a href={cvUrl(lang)} target="_blank" rel="noopener" className="pill bg-fg text-black">
           <DownloadIcon className="size-4" />
-          <span className="hidden sm:inline">{t.ui.cv}</span>
-          <span className="sm:hidden">CV</span>
+          <span className="hidden @xl:inline">{t.ui.cv}</span>
+          <span className="@xl:hidden">CV</span>
         </a>
       </div>
     </div>

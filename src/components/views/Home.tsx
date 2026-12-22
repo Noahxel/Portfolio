@@ -23,15 +23,15 @@ export default function Home() {
   return (
     <>
       <header
-        className="flex flex-col items-center gap-6 px-6 pb-7 pt-20 sm:flex-row sm:items-end sm:pt-28"
+        className="flex flex-col items-center gap-6 px-6 pb-8 pt-20 @xl:flex-row @xl:items-end @xl:gap-7 @xl:pt-28"
         style={{
           background: `linear-gradient(to bottom, ${ARTIST_COLOUR}, color-mix(in oklab, ${ARTIST_COLOUR} 45%, #121212))`,
         }}
       >
-        <RoundPortrait className="size-44 shadow-[0_8px_40px_rgba(0,0,0,0.5)] sm:size-56" />
-        <div className="min-w-0 text-center sm:text-left">
+        <RoundPortrait className="size-44 shadow-[0_8px_40px_rgba(0,0,0,0.5)] @3xl:size-56" />
+        <div className="min-w-0 text-center @xl:text-left">
           <p className="text-sm font-semibold">{t.ui.artistLabel}</p>
-          <h1 className="mt-1 text-[clamp(3rem,9vw,6.5rem)] font-black leading-[0.95] tracking-[-0.04em]">
+          <h1 className="mt-1 text-[clamp(2.75rem,12cqw,4.5rem)] @xl:text-[clamp(3rem,8.5cqw,6.5rem)] font-black leading-[0.95] tracking-[-0.04em]">
             Noah Le Veve
           </h1>
           <p className="mt-4 text-sm text-fg/85">{t.ui.artistMeta}</p>
@@ -47,8 +47,8 @@ export default function Home() {
           <MoreMenu />
         </div>
 
-        <section className="px-3 sm:px-6">
-          <SectionTitle title={t.ui.popular} hint={t.ui.hints.popular} className="px-3 sm:px-0" />
+        <section className="px-3 @xl:px-6">
+          <SectionTitle title={t.ui.popular} hint={t.ui.hints.popular} className="px-3 @xl:px-0" />
           <ol className="mt-3">
             {popular.map((p, i) => (
               <SingleRow key={p.id} project={p} index={i + 1} />
@@ -58,7 +58,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setAll((v) => !v)}
-              className="ml-3 mt-3 text-sm font-bold text-muted hover:text-fg sm:ml-4"
+              className="ml-3 mt-4 text-sm font-bold text-muted hover:text-fg @xl:ml-4"
             >
               {all ? t.ui.showLess : t.ui.showMore}
             </button>
@@ -126,7 +126,7 @@ function About() {
     <section className="mt-12 px-6">
       <SectionTitle title={t.ui.about} />
       <div className="mt-4 max-w-4xl rounded-lg bg-raised">
-        <div className="p-6 sm:p-8">
+        <div className="p-6 @xl:p-8">
           <p className="text-lg font-bold">
             {companies} {t.ui.stats.companies} • {t.projects.length} {t.ui.stats.projects} • {schools}{' '}
             {t.ui.stats.schools}
@@ -136,7 +136,7 @@ function About() {
               <p key={p}>{p}</p>
             ))}
           </div>
-          <div className="mt-6 grid gap-6 sm:grid-cols-2">
+          <div className="mt-8 grid gap-6 @2xl:grid-cols-2">
             <div>
               <h3 className="text-sm font-bold">{t.about.nowTitle}</h3>
               <ul className="mt-2 space-y-1 text-sm text-muted">

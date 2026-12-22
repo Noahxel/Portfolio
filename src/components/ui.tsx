@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { Fragment, type ReactNode } from 'react'
 import { photoUrl } from '../content'
 import type { Playable, Ref } from '../lib/catalog'
 import { useLang } from '../lib/i18n'
@@ -82,9 +82,11 @@ type ShelfProps = { title: string; hint?: string; children: ReactNode }
 // A row of tiles. `hint` says in plain words what the music term stands for.
 export function Shelf({ title, hint, children }: ShelfProps) {
   return (
-    <section className="mt-10">
+    <section className="mt-10 @3xl:mt-12">
       <SectionTitle title={title} hint={hint} className="mb-2 px-3" />
-      <div className="grid grid-cols-2 sm:grid-cols-[repeat(auto-fill,minmax(10.5rem,1fr))]">{children}</div>
+      <div className="grid grid-cols-2 @xl:grid-cols-[repeat(auto-fill,minmax(clamp(10.5rem,13cqw,13.5rem),1fr))]">
+        {children}
+      </div>
     </section>
   )
 }
@@ -113,19 +115,19 @@ export function ViewHeader({ colour, kind, title, cover, meta, description, item
   useViewMeta(colour, title, item)
   const big =
     title.length > 26
-      ? 'text-4xl sm:text-5xl'
+      ? 'text-4xl @xl:text-5xl'
       : title.length > 14
-        ? 'text-5xl sm:text-6xl'
-        : 'text-6xl sm:text-7xl xl:text-8xl'
+        ? 'text-5xl @xl:text-6xl'
+        : 'text-6xl @xl:text-7xl @4xl:text-8xl'
   return (
     <header
-      className="flex flex-col items-center gap-6 px-6 pb-6 pt-20 sm:flex-row sm:items-end sm:pt-24"
+      className="flex flex-col items-center gap-6 px-6 pb-7 pt-20 @xl:flex-row @xl:items-end @xl:gap-7 @xl:pt-24"
       style={{ background: `linear-gradient(to bottom, ${colour}, color-mix(in oklab, ${colour} 45%, #121212))` }}
     >
-      <div className="w-48 shrink-0 overflow-hidden rounded-md shadow-[0_8px_40px_rgba(0,0,0,0.55)] sm:w-56">
+      <div className="w-48 shrink-0 overflow-hidden rounded-md shadow-[0_8px_40px_rgba(0,0,0,0.55)] @3xl:w-56">
         {cover}
       </div>
-      <div className="min-w-0 self-stretch sm:self-end">
+      <div className="min-w-0 self-stretch @xl:self-end">
         <p className="text-sm font-semibold">{kind}</p>
         <h1 className={`mt-2 font-black leading-[0.95] tracking-[-0.035em] [overflow-wrap:break-word] ${big}`}>
           {title}
@@ -180,16 +182,20 @@ export function RoundPortrait({ className = '' }: { className?: string }) {
 
 // Where a skill was used: plain links separated by commas.
 // Names come from `refName`, so the three ETNA roles read "ETNA (stage)", "ETNA (freelance)"…
+// A name and its comma never split; the space after the comma is where the line may break.
 export function RefList({ refs }: { refs: Ref[] }) {
   return (
     <span className="text-sm text-muted">
       {refs.map((ref, i) => (
-        <span key={ref.id} className="whitespace-nowrap">
-          <a href={ref.href} className="transition-colors hover:text-fg hover:underline">
-            {ref.name}
-          </a>
-          {i < refs.length - 1 && ', '}
-        </span>
+        <Fragment key={ref.id}>
+          <span className="whitespace-nowrap">
+            <a href={ref.href} className="transition-colors hover:text-fg hover:underline">
+              {ref.name}
+            </a>
+            {i < refs.length - 1 && ','}
+          </span>
+          {i < refs.length - 1 && ' '}
+        </Fragment>
       ))}
     </span>
   )

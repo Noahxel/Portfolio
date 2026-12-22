@@ -19,12 +19,20 @@ type Entry = {
 // A group is one or more runs of entries; runs after the first get a labelled separator.
 type Run = { label?: string; entries: Entry[] }
 
+// The tab that holds the page a visitor lands on.
+function groupOf(route: Route): Group {
+  if (route.name === 'single') return 'projects'
+  if (route.name === 'playlist') return 'skills'
+  return 'career'
+}
+
 // The library list, shared by the desktop sidebar and the mobile Library page.
 // `compact` keeps only the covers, for the narrow sidebar.
+// "Parcours" is selected on arrival; a direct link to a project or a skill opens on that tab instead.
 export default function Library({ route, compact = false }: { route: Route; compact?: boolean }) {
   const { t } = useLang()
   const player = usePlayer()
-  const [filter, setFilter] = useState<Group | null>(null)
+  const [filter, setFilter] = useState<Group | null>(() => groupOf(route))
 
   const isOpen = (name: Route['name'], id: string) => route.name === name && 'id' in route && route.id === id
   const playingNow = (kind: 'album' | 'single', id: string) => player.isCurrent({ kind, id }) && player.playing

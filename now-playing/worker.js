@@ -135,7 +135,7 @@ async function read(env) {
   if (nowRes.status === 200) {
     const data = await nowRes.json()
     const track = toTrack(data.item)
-    // Position and length let the site run a live progress bar and start listeners at the same point.
+    // Position and length let the site run a live progress bar.
     if (track) now = { ...track, playing: Boolean(data.is_playing), progressMs: data.progress_ms ?? 0, durationMs: data.item.duration_ms ?? 0 }
   } else if (nowRes.status !== 204) {
     throw new SpotifyError('unavailable', { status: nowRes.status, detail: '/me/player/currently-playing' })

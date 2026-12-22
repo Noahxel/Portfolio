@@ -77,10 +77,10 @@ export default function SingleView({ id }: { id: string }) {
           )}
         </div>
 
-        <div className="grid gap-6 px-6 xl:grid-cols-[minmax(0,1fr)_22rem]">
+        <div className="grid gap-6 px-6 @4xl:grid-cols-[minmax(0,1fr)_22rem]">
           <section
             aria-label={t.ui.lyrics}
-            className="rounded-lg p-6 sm:p-8"
+            className="rounded-lg p-6 @xl:p-8"
             style={{ background: `color-mix(in oklab, ${colour} 75%, #000)` }}
           >
             <h2 className="text-lg font-bold">{t.ui.lyrics}</h2>
@@ -88,7 +88,7 @@ export default function SingleView({ id }: { id: string }) {
               {lines.map((text, i) => (
                 <p
                   key={text}
-                  className={`text-xl font-bold leading-snug transition-colors duration-500 sm:text-2xl ${
+                  className={`text-xl font-bold leading-snug transition-colors duration-500 @xl:text-2xl ${
                     !loaded || (!playing && player.elapsed === 0)
                       ? 'text-fg'
                       : i === line
