@@ -408,13 +408,13 @@ const fr: Content = {
       kind: 'school',
       short: 'Epitech',
       title: 'Epitech Paris',
-      org: 'Programme Grande École (Bac+5)',
+      org: 'Diplômé, Programme Grande École (Bac+5)',
       type: 'Formation',
       year: '2021',
       period: '2021 – 2026',
       start: '2021',
       end: '2026',
-      about: 'Programme Grande École (Bac+5)',
+      about: 'Diplômé, Programme Grande École (Bac+5)',
       place: 'Paris',
       tracks: [
         {
@@ -472,7 +472,7 @@ const fr: Content = {
       context: 'Projet perso à deux, le week-end, depuis août 2026',
       status: 'En développement',
       description:
-        "Un jeu d'aventure voxel en coopération. Le monde entier est généré à partir d'une graine : relief, rivières, lacs, cascades et végétation. Le générateur est écrit en C++ natif pour tenir la cadence, et l'eau, le ciel et la lumière passent par des shaders maison.",
+        "Un jeu d'aventure voxel en coopération. Le monde entier est généré à partir d'une graine : relief, rivières, lacs, cascades et végétation. J'ai porté le générateur en C++ natif : un chunk passe de 51,9 à 4,75 ms, et le monde se charge en 1,2 s au lieu de 3,8. L'eau, le ciel et la lumière passent par des shaders maison.",
       tags: ['Godot 4', 'GDScript', 'C++', 'GDExtension', 'Shaders', 'Génération procédurale'],
       links: [],
       note: 'Dépôt privé pour l’instant',
@@ -617,8 +617,9 @@ const fr: Content = {
   ],
   about: {
     paragraphs: [
-      "Je suis développeur full stack, formé à Epitech à Paris, avec une année internationale au Beijing Institute of Technology. Depuis 2022, j'ai travaillé sur un job board, un outil de cartographie pour assureurs et une plateforme de réservation de jets privés.",
+      "Je suis développeur full stack, diplômé d'Epitech à Paris, avec une année internationale au Beijing Institute of Technology. Depuis 2022, j'ai travaillé sur un job board, un outil de cartographie pour assureurs et une plateforme de réservation de jets privés.",
       "Aujourd'hui, je suis responsable technique et pédagogique à l'ETNA. J'encadre une équipe d'assistants, j'accompagne les étudiants et je construis les outils qui nous font gagner du temps. Enseigner m'a appris à documenter, à justifier mes choix et à laisser un projet lisible pour la personne qui le reprend.",
+      "J'aime particulièrement l'optimisation, en C++ notamment, et la construction de workflows d'agents avec Claude Code.",
       'En parallèle, je prends des missions freelance, environ deux jours par semaine et en full remote.',
     ],
     nowTitle: 'En ce moment',
@@ -887,13 +888,13 @@ const en: Content = {
       kind: 'school',
       short: 'Epitech',
       title: 'Epitech Paris',
-      org: "5-year master's-level program",
+      org: "Graduate, 5-year master's-level program",
       type: 'Education',
       year: '2021',
       period: '2021 – 2026',
       start: '2021',
       end: '2026',
-      about: "5-year master's-level program",
+      about: "Graduate, 5-year master's-level program",
       place: 'Paris',
       tracks: [
         {
@@ -951,7 +952,7 @@ const en: Content = {
       context: 'Side project built by two, on weekends, since Aug. 2026',
       status: 'In development',
       description:
-        'A co-op voxel adventure game. The whole world is generated from a seed: terrain, rivers, lakes, waterfalls and vegetation. The generator is written in native C++ to keep up, and water, sky and lighting run on custom shaders.',
+        'A co-op voxel adventure game. The whole world is generated from a seed: terrain, rivers, lakes, waterfalls and vegetation. I ported the generator to native C++: a chunk went from 51.9 to 4.75 ms, and the world now loads in 1.2 s instead of 3.8. Water, sky and lighting run on custom shaders.',
       tags: ['Godot 4', 'GDScript', 'C++', 'GDExtension', 'Shaders', 'Procedural generation'],
       links: [],
       note: 'Private repository for now',
@@ -1095,8 +1096,9 @@ const en: Content = {
   ],
   about: {
     paragraphs: [
-      "I'm a full stack developer trained at Epitech in Paris, with an international year at the Beijing Institute of Technology. Since 2022, I've worked on a job board, a mapping tool for insurers and a private jet booking platform.",
+      "I'm a full stack developer who graduated from Epitech in Paris, with an international year at the Beijing Institute of Technology. Since 2022, I've worked on a job board, a mapping tool for insurers and a private jet booking platform.",
       "Today I'm the technical and teaching lead at ETNA. I lead a team of assistants, support students and build the tools that save us time. Teaching taught me to document, to explain my choices and to leave a project readable for whoever takes it over.",
+      'I especially enjoy optimisation, C++ in particular, and building agent workflows with Claude Code.',
       'Alongside my job, I take on freelance work, about two days a week and fully remote.',
     ],
     nowTitle: 'Right now',
